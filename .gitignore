@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+.env
+.DS_Store
+/models/
+/out/
+/audit_output/
+/compare/rerun/
+/data/*
+!/data/prepare_data.py

@@ -1,0 +1,166 @@
+#sandbox {
+  max-width: 1140px;
+  margin-inline: auto;
+  color: var(--ink,#132e40);
+  font: 15px/1.5 Arial,sans-serif;
+  font-variant-numeric: tabular-nums;
+  --sim-sub: var(--muted,#526979);
+  --sim-rule: var(--line,#dbe4e9);
+  --sim-green: var(--teal,#05786e);
+  --sim-gap: 18px;
+}
+#sandbox[hidden], #sandbox [hidden], #sandbox .sim-short { display: none; }
+#sandbox * { box-sizing: border-box; }
+#sandbox p { margin: 0; color: var(--sim-sub); line-height: 1.5; font-size: 14px; }
+#sandbox h2, #sandbox h3 { margin: 0; line-height: 1.22; color: inherit; font-family: inherit; }
+#sandbox h2 { font-size: clamp(26px,3vw,34px); letter-spacing: -.035em; margin: 4px 0 8px; }
+#sandbox h3 { font-size: 19px; letter-spacing: -.02em; }
+#sandbox .sim-intro { margin: 8px 0 20px; }
+#sandbox .sim-intro p { font-size: 16px; max-width: 810px; }
+#sandbox .sim-label { color: var(--sim-green); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .095em; }
+#sandbox .sim-card { background: white; border: 1px solid var(--sim-rule); border-radius: 14px; padding: 21px 24px; min-width: 0; }
+#sandbox .sim-head, #sandbox label, #sandbox .sim-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+#sandbox .sim-settings {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 8px 4%;
+}
+#sandbox .sim-settings label { font-size: 14px; font-weight: 600; }
+#sandbox output { color: var(--sim-green); }
+#sandbox #sim-hint { grid-column: 1/-1; font-size: 13px; }
+#sandbox input[type=range] {
+  margin: 2px 0 0;
+  display: block;
+  width: 100%;
+  height: 28px;
+  accent-color: var(--sim-green);
+  cursor: pointer;
+}
+#sandbox .sim-layout {
+  display: grid;
+  grid-template-columns: minmax(0,2fr) minmax(270px,1fr);
+  gap: var(--sim-gap);
+  margin: var(--sim-gap) 0;
+}
+#sandbox #sim-step { color: var(--sim-green); font-weight: 600; font-size: 14px; }
+#sandbox table { width: 100%; margin: 15px 0 0; border-collapse: collapse; font-size: 14px; }
+#sandbox th, #sandbox td {
+  text-align: right;
+  font-weight: 400;
+  font-size: inherit;
+  border: none;
+  border-bottom: 1px solid var(--sim-rule);
+  padding: 11px 9px;
+  color: inherit;
+  line-height: 1.3;
+}
+#sandbox th:first-child { padding-left: 0; text-align: left; }
+#sandbox th:last-child, #sandbox td:last-child { padding-right: 0; }
+#sandbox thead th {
+  color: var(--sim-sub);
+  font-size: 13px;
+  background: white;
+  padding-block: 9px;
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 600;
+}
+#sandbox tbody tr:last-child > * { border-bottom: 0; }
+#sandbox .sim-distribution table { table-layout: fixed; }
+#sandbox .sim-distribution th:first-child { width: 11%; }
+#sandbox .sim-distribution th:last-child { width: 88px; }
+#sandbox .sim-distribution th.sim-extra { width: 85px; }
+#sandbox .sim-distribution :is(td,th):nth-child(2),
+#sandbox .sim-distribution :is(td,th):nth-child(3),
+#sandbox .sim-distribution :is(td,th):nth-child(4) { text-align: left; }
+#sandbox .sim-distribution p { font-size: 13px; margin-top: 8px; }
+#sandbox code { color: var(--ink,#132e40); background: transparent; padding: 0; font: 600 15px/1.3 ui-monospace,monospace; }
+#sandbox .sim-track { height: 5px; background: #eaf0f3; border-radius: 6px; margin-top: 5px; display: block; overflow: hidden; }
+#sandbox .sim-track i { height: 100%; border-radius: inherit; display: block; background-color: var(--sim-green); }
+#sandbox .sim-track .sim-p { background-color: var(--blue,#467aa7); }
+#sandbox .sim-track .sim-r { background-color: var(--red,#bf6656); }
+#sandbox .sim-amount.sim-q, #sandbox .sim-budget .sim-head span:last-child { color: var(--sim-green); font-weight: 700; }
+#sandbox button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  margin: 0;
+  padding: 6px 12px;
+  cursor: pointer;
+  border: 1px solid #c8d8dc;
+  border-radius: 8px;
+  background: white;
+  color: inherit;
+  font: 600 14px/1.3 Arial,sans-serif;
+}
+#sandbox button svg { width: 16px; height: 16px; }
+#sandbox button.sim-pick { color: var(--sim-green); background: #f0faf8; border-color: #b6dcd7; }
+#sandbox button:hover:enabled, #sandbox button:active:enabled { color: white; background: var(--sim-green); border-color: var(--sim-green); }
+#sandbox :is(button,input,summary):focus-visible { outline: 3px solid var(--blue,#36679c); outline-offset: 3px; }
+#sandbox button:disabled { color: #78878f; background: #f5f7f8; cursor: default; }
+#sandbox .sim-balances { display: flex; flex-direction: column; gap: 20px; }
+#sandbox .sim-budget .sim-head { font-weight: 600; }
+#sandbox .sim-budget .sim-track { margin: 7px 0 5px; height: 8px; }
+#sandbox .sim-budget p { font-size: 13px; }
+#sandbox .sim-share { padding-top: 18px; border-top: 1px solid var(--sim-rule); font-weight: 600; }
+#sandbox .sim-share p { font-weight: 400; }
+#sandbox #sim-retained { display: block; font-size: 32px; line-height: 1.2; color: var(--sim-green); margin: 4px 0 6px; font-weight: 700; letter-spacing: -.03em; }
+#sandbox #sim-empty { margin: 8px 0 0; }
+#sandbox .sim-scroll { max-height: 260px; overflow: auto; margin-top: 8px; }
+#sandbox .sim-scroll table { margin: 0; }
+#sandbox .sim-scroll thead th { position: sticky; top: 0; }
+#sandbox .sim-how { padding: 16px 2px; }
+#sandbox .sim-how summary { cursor: pointer; color: var(--sim-green); font-weight: 600; }
+#sandbox .sim-how p { margin: 10px 0; max-width: 90ch; }
+#sandbox .sim-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 1040px) {
+  #sandbox .sim-card { padding: 18px; }
+  #sandbox th, #sandbox td { padding-inline: 5px; }
+  #sandbox .sim-distribution th.sim-extra { width: 70px; }
+  #sandbox .sim-distribution th:last-child { width: 85px; }
+}
+@media (max-width: 920px) {
+  #sandbox .sim-layout { grid-template-columns: minmax(0,1fr); }
+  #sandbox .sim-balances { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px 24px; }
+  #sandbox .sim-balances h3, #sandbox .sim-share { grid-column: 1/-1; }
+  #sandbox #sim-retained { font-size: 22px; display: inline; margin-left: 12px; }
+  #sandbox .sim-share { padding-top: 12px; }
+}
+@media (max-width: 710px) {
+  #sandbox { --sim-gap: 12px; }
+  #sandbox .sim-settings { grid-template-columns: minmax(0,1fr); gap: 8px; }
+  #sandbox .sim-card { padding: 15px; }
+  #sandbox .sim-intro p { font-size: 15px; }
+  #sandbox .sim-extra { display: none; }
+}
+@media (max-width: 540px) {
+  #sandbox .sim-wide, #sandbox button.sim-pick svg { display: none; }
+  #sandbox .sim-short { display: inline; text-decoration: none; }
+  #sandbox .sim-balances { gap: 14px; }
+  #sandbox .sim-budget .sim-head { display: block; }
+  #sandbox .sim-budget .sim-head span { display: block; }
+  #sandbox .sim-card { padding: 14px 12px; }
+  #sandbox .sim-distribution th:first-child { width: 16%; }
+  #sandbox .sim-distribution th:last-child { width: 54px; }
+  #sandbox table, #sandbox code, #sandbox button { font-size: 13px; }
+  #sandbox th, #sandbox td { padding: 8px 4px; }
+  #sandbox thead th { font-size: 12px; }
+  #sandbox button { padding: 7px 10px; min-height: 40px; }
+  #sandbox .sim-actions { gap: 5px; }
+  #sandbox .sim-history code { font-size: 12px; }
+}
+@media (max-width: 370px) {
+  #sandbox .sim-card { padding-inline: 9px; }
+  #sandbox .sim-actions svg { display: none; }
+  #sandbox .sim-distribution th:last-child { width: 50px; }
+  #sandbox table, #sandbox code { font-size: 12px; }
+  #sandbox thead th { font-size: 11px; }
+  #sandbox th, #sandbox td { padding-inline: 2px; }
+}

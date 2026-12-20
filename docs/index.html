@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interval Lab · Excess log loss in sequence prediction</title>
+<meta name="description" content="Inspect short spikes in next-token log loss. Compare recorded results from three language models and try a probability filter with two overlapping budgets.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="simulator.css">
+<script defer src="metrics.js"></script><script defer src="simulator.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap nav">
+<a href="#results" class="brand"><img src="icon.svg" height="37" width="37" alt="">Interval Lab</a>
+<nav aria-label="Resources"><a href="https://github.com/kimphuctran/interval-log-loss">GitHub ↗</a><a href="https://colab.research.google.com/github/kimphuctran/interval-log-loss/blob/master/Interval_Bounds_Colab.ipynb">Open in Colab ↗</a></nav>
+</div></header>
+<main class="wrap">
+<div class="intro">
+<div><h1>Excess log loss in sequence prediction</h1>
+<p>How much can a predictor lose on a short span, even when it improves on average?</p></div>
+<div class="authors">Kim Duc Tran <span>·</span> Kim Phuc Tran</div>
+</div>
+<div class="tools">
+<nav aria-label="Views" id="views"><a href="#results">Recorded results</a><a href="#sandbox">Try the filter</a><a href="#method">Method</a></nav>
+<span>3 models &nbsp; / &nbsp; 3 corpora &nbsp; / &nbsp; 34,560 predictions</span>
+</div>
+<noscript>Enable JavaScript to explore the results. <a href="https://github.com/kimphuctran/interval-log-loss/tree/master/recorded/summary">Read the tables on GitHub.</a></noscript>
+<section id="results" aria-label="Recorded results">
+<div class="pickers">
+<label>Model <select id="model"><option value="pythia">Pythia-70M</option><option value="smol">SmolLM2-135M</option><option value="qwen" selected>Qwen2.5-0.5B</option></select></label>
+<label>Corpus <select id="corpus"><option value="wiki">WikiText-2</option><option value="gsm8k" selected>GSM8K questions</option><option value="lambada">LAMBADA prefixes</option></select></label>
+<div class="scope" role="group" aria-label="Loss budget"><button id="all" aria-pressed="true">All tokens</button><button id="digits" aria-pressed="false">Digit tokens</button></div>
+</div>
+<div class="layout">
+<article class="card chart">
+<div class="between"><div><div class="over">One recorded passage</div><h2>Worst span ending at each token</h2></div><div id="limit"></div></div>
+<div class="legend" id="choices" aria-label="Toggle plotted methods"></div>
+<div id="plot" tabindex="0" role="slider" aria-label="Scored position. Use left and right arrows to inspect each token." aria-valuemin="1" aria-valuemax="32"></div>
+<div id="readout"></div>
+<p class="note" id="explain"></p>
+</article>
+<aside class="card aggregate" aria-label="Joint filter summary">
+<div class="over">All 120 passages</div><h2>Joint filter</h2>
+<div id="stats" aria-live="polite"></div>
+</aside>
+</div>
+<article class="card full">
+<div class="between"><h2>Method comparison</h2><button class="download" id="csv">↓ &nbsp; All results · CSV</button></div>
+<p class="note" id="scopeNote"></p>
+<div class="scroll"><table><thead><tr><th>Method</th><th>Δ loss <small>mnats/token</small></th><th>Δ perplexity</th><th>Global breaches</th><th>Digit breaches</th><th>Retained</th></tr></thead><tbody id="comparison"></tbody></table></div>
+<p class="note" id="inference"></p>
+<details><summary>Read the measures and compare with KL projection</summary>
+<p>Loss and perplexity changes use all 3,840 scored targets and the original model as reference. A negative change is an improvement. Breaches count passages with at least one interval above the corresponding budget. The digit count excludes passages without digit tokens. Retained is the mean fraction of proposed probability increases kept by the two direction-preserving filters.</p>
+<p id="kl"></p>
+</details>
+</article>
+</section>
+<section id="sandbox" hidden></section>
+<section id="method" hidden class="card full prose">
+<h2>How the filter limits a local loss</h2>
+<p>Suppose the original model gives the observed token probability 0.4. A modified predictor gives it 0.2. The extra log loss is ln(0.4 / 0.2) ≈ 0.693 nats. A gain of one nat on the preceding token would conceal that loss in the running total. An interval starting at the second token still exceeds a budget of 0.5.</p>
+<h3>Measure a span</h3>
+<p>Both predictors see the same history. At step t the signed extra loss of the observed token y is x = ln(p(y) / q(y)), where p is the reference and q the prediction. For group g, m equals 1 if y belongs to g and 0 otherwise. Start its counter D at zero and update it after each observation.</p>
+<div class="math">D<sub>g</sub> ← max(0, D<sub>g</sub> + m<sub>g</sub> x)</div>
+<p>Each positive suffix ending here either starts here or extends a previous suffix. Taking the maximum with zero discards a net gain that occurred before the span. Thus D is the largest excess over suffixes, including the empty one. Bounding it at every step bounds every interval. Outside a group the increment is zero, so its counter stays unchanged.</p>
+<h3>Choose probabilities before seeing the outcome</h3>
+<p>For each candidate token i take the smallest remaining allowance b<sub>i</sub> among its groups. Give it a probability floor ℓ<sub>i</sub> = p<sub>i</sub> exp(−η b<sub>i</sub>), with 0 &lt; η ≤ 1. This limits the possible loss for that outcome to η b<sub>i</sub>. In the recorded comparisons, η = 0.5. Every token has the global allowance of 0.5 nats and tokens containing an ASCII digit also have 0.1 nats on the digit counter.</p>
+<p>Let r be the proposed prediction. Where r decreases a probability, the joint filter takes max(r<sub>i</sub>, ℓ<sub>i</sub>). The total probability released, C, is distributed across the proposed increases in proportion to their size. If their total is V &gt; 0 the filter keeps a fraction C / V of each increase. With no change proposed, q = p. Ray scaling instead uses one multiplier on the entire change vector. The most restricted decrease can then limit all the other changes.</p>
+<h3>What the comparison measures</h3>
+<p>The proposal replays hidden states inside a frozen language model. The sequence mixture starts with reference weight exp(−0.5) and updates that weight after each token. Its prefix guarantee allows earlier gains to offset a later loss. Temperature scaling changes the spread of the reference distribution. Each method is scored on the same observed tokens within a model.</p>
+<p>Each model–corpus pair has 120 passages, with 32 scored targets after warm-up. These experiments score next-token prediction on raw WikiText-2, question text from GSM8K and narrative prefixes from LAMBADA. They do not measure numerical accuracy, factuality or success in solving the questions. The bound assumes the actual prediction preserves the floors. Later truncation can invalidate it.</p>
+<a href="https://github.com/kimphuctran/interval-log-loss/blob/master/REPRODUCTION.md">Reproduce the measurements ↗</a>
+</section>
+</main>
+<footer class="wrap"><span>Interval Bounds on Excess Log Loss in Sequence Prediction</span><a href="https://github.com/kimphuctran/interval-log-loss/tree/master/recorded">Numerical records ↗</a></footer>
+</body></html>

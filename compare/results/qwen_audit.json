@@ -1,0 +1,65 @@
+{
+  "chosen": {
+    "linear": [
+      [
+        0.8,
+        0.0
+      ]
+    ],
+    "geometric": [
+      [
+        0.9,
+        0.0
+      ]
+    ],
+    "share": [
+      [
+        0.8,
+        0.0
+      ]
+    ]
+  },
+  "route": [
+    [
+      7,
+      14
+    ],
+    0.15
+  ],
+  "validation_full_gain_tokens": 1536,
+  "test_full_gain_tokens": 3840,
+  "batch_size": 8,
+  "threads": 2,
+  "direction_reversals": {
+    "joint": {
+      "positions": 0,
+      "fraction": 0.0,
+      "mean_coordinates": 0.0,
+      "mean_mass": 0.0,
+      "max_coordinate_departure": 0.0
+    },
+    "kl": {
+      "positions": 3086,
+      "fraction": 0.8036458333333333,
+      "mean_coordinates": 3536.0197916666666,
+      "mean_mass": 0.0004208551910225089,
+      "max_coordinate_departure": 0.03816669935872685
+    }
+  },
+  "max_newton_checks_per_batch_step": 19,
+  "max_normalization_error": {
+    "joint": 2.864375403532904e-14,
+    "kl": 4.9960036108132044e-14
+  },
+  "mean_conditional_KL_to_proposal": {
+    "joint": 0.0021661490810046535,
+    "kl": 0.00213965953931983
+  },
+  "max_abs_difference_to_original": {
+    "base": 0.0028384025229772902,
+    "gain": 8.326672684688674e-17,
+    "volume": 0.002838402522977207,
+    "joint": 0.0015763197923317485,
+    "bayes": 0.0014372425487465534
+  }
+}

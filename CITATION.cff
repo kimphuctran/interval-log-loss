@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite this software if you use the implementation or its numerical records."
+type: software
+title: "Interval Bounds on Excess Log Loss in Sequence Prediction"
+authors:
+  - family-names: Tran
+    given-names: Kim Duc
+  - family-names: Tran
+    given-names: Kim Phuc
+repository-code: "https://github.com/kimphuctran/interval-log-loss"
+url: "https://kimphuctran.github.io/interval-log-loss/"
+keywords:
+  - sequence prediction
+  - log loss
+  - language models
+  - online learning
