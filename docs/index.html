@@ -72,4 +72,774 @@
 </section>
 </main>
 <footer class="wrap"><span>Interval Bounds on Excess Log Loss in Sequence Prediction</span><a href="https://github.com/kimphuctran/interval-log-loss/tree/master/recorded">Numerical records ↗</a></footer>
+
+<script>
+/* Embedded language pack. Keep experiment state, references and exported data intact. */
+(() => {
+  'use strict';
+  const entries = {
+  "Interval Lab · Excess log loss in sequence prediction": [
+    "Laboratoire des intervalles · Excès de perte logarithmique en prédiction séquentielle",
+    "Thí nghiệm khoảng · Mất mát log vượt mức trong dự đoán chuỗi",
+    "Intervallab · Extra logverlies bij reeksvoorspelling"
+  ],
+  "Inspect short spikes in next-token log loss. Compare recorded results from three language models and try a probability filter with two overlapping budgets.": [
+    "Examinez les pics brefs de perte logarithmique sur le jeton suivant. Comparez trois modèles de langue et essayez un filtre à deux budgets qui se recouvrent.",
+    "Xem các đỉnh ngắn của mất mát log khi dự đoán token kế tiếp. So sánh kết quả ba mô hình ngôn ngữ và thử bộ lọc xác suất với hai ngân sách chồng lấn.",
+    "Onderzoek korte pieken in logverlies bij het volgende token. Vergelijk drie taalmodellen en probeer een kansfilter met twee overlappende budgetten."
+  ],
+  "Interval Lab": [
+    "Laboratoire des intervalles",
+    "Thí nghiệm khoảng",
+    "Intervallab"
+  ],
+  "Resources": [
+    "Ressources",
+    "Tài nguyên",
+    "Bronnen"
+  ],
+  "Open in Colab ↗": [
+    "Ouvrir dans Colab ↗",
+    "Mở trong Colab ↗",
+    "Openen in Colab ↗"
+  ],
+  "Excess log loss in sequence prediction": [
+    "Excès de perte logarithmique en prédiction séquentielle",
+    "Mất mát log vượt mức trong dự đoán chuỗi",
+    "Extra logverlies bij reeksvoorspelling"
+  ],
+  "How much can a predictor lose on a short span, even when it improves on average?": [
+    "Combien un prédicteur peut-il perdre sur un court intervalle même si sa moyenne s’améliore ?",
+    "Mô hình có thể mất bao nhiêu trên một đoạn ngắn dù kết quả trung bình tốt lên?",
+    "Hoeveel kan een voorspeller op een kort interval verliezen terwijl hij gemiddeld verbetert?"
+  ],
+  "Views": [
+    "Vues",
+    "Chế độ xem",
+    "Weergaven"
+  ],
+  "Recorded results": [
+    "Résultats enregistrés",
+    "Kết quả đã ghi",
+    "Vastgelegde resultaten"
+  ],
+  "Try the filter": [
+    "Essayer le filtre",
+    "Thử bộ lọc",
+    "Filter proberen"
+  ],
+  "Method": [
+    "Méthode",
+    "Phương pháp",
+    "Methode"
+  ],
+  "3 models / 3 corpora / 34,560 predictions": [
+    "3 modèles / 3 corpus / 34 560 prédictions",
+    "3 mô hình / 3 tập văn bản / 34.560 dự đoán",
+    "3 modellen / 3 corpora / 34.560 voorspellingen"
+  ],
+  "Enable JavaScript to explore the results.": [
+    "Activez JavaScript pour explorer les résultats.",
+    "Bật JavaScript để khám phá kết quả.",
+    "Schakel JavaScript in om de resultaten te bekijken."
+  ],
+  "Read the tables on GitHub.": [
+    "Voir les tableaux sur GitHub.",
+    "Đọc các bảng trên GitHub.",
+    "Bekijk de tabellen op GitHub."
+  ],
+  "Model": [
+    "Modèle",
+    "Mô hình",
+    "Model"
+  ],
+  "Corpus": [
+    "Corpus",
+    "Tập văn bản",
+    "Corpus"
+  ],
+  "GSM8K questions": [
+    "Questions GSM8K",
+    "Câu hỏi GSM8K",
+    "GSM8K-vragen"
+  ],
+  "LAMBADA prefixes": [
+    "Préfixes LAMBADA",
+    "Tiền tố LAMBADA",
+    "LAMBADA-prefixen"
+  ],
+  "Loss budget": [
+    "Budget de perte",
+    "Ngân sách mất mát",
+    "Verliesbudget"
+  ],
+  "All tokens": [
+    "Tous les jetons",
+    "Mọi token",
+    "Alle tokens"
+  ],
+  "Digit tokens": [
+    "Jetons avec chiffres",
+    "Token chứa chữ số",
+    "Tokens met cijfers"
+  ],
+  "One recorded passage": [
+    "Un passage enregistré",
+    "Một đoạn đã ghi",
+    "Een vastgelegde passage"
+  ],
+  "Worst span ending at each token": [
+    "Pire intervalle se terminant à chaque jeton",
+    "Đoạn xấu nhất kết thúc ở mỗi token",
+    "Slechtste interval eindigend bij elk token"
+  ],
+  "Toggle plotted methods": [
+    "Afficher ou masquer les méthodes",
+    "Bật/tắt các phương pháp trên đồ thị",
+    "Methoden tonen of verbergen"
+  ],
+  "Scored position. Use left and right arrows to inspect each token.": [
+    "Position évaluée. Utilisez les flèches gauche et droite pour examiner chaque jeton.",
+    "Vị trí đánh giá. Dùng mũi tên trái và phải để xem từng token.",
+    "Beoordeelde positie. Gebruik de pijlen links en rechts om elk token te bekijken."
+  ],
+  "Joint filter summary": [
+    "Bilan du filtre conjoint",
+    "Tóm tắt bộ lọc kết hợp",
+    "Overzicht gezamenlijk filter"
+  ],
+  "All 120 passages": [
+    "Les 120 passages",
+    "Cả 120 đoạn",
+    "Alle 120 passages"
+  ],
+  "Joint filter": [
+    "Filtre conjoint",
+    "Bộ lọc kết hợp",
+    "Gezamenlijk filter"
+  ],
+  "Method comparison": [
+    "Comparaison des méthodes",
+    "So sánh phương pháp",
+    "Methoden vergelijken"
+  ],
+  "↓ All results · CSV": [
+    "↓ Tous les résultats · CSV",
+    "↓ Mọi kết quả · CSV",
+    "↓ Alle resultaten · CSV"
+  ],
+  "Δ loss": [
+    "Δ perte",
+    "Δ mất mát",
+    "Δ verlies"
+  ],
+  "mnats/token": [
+    "mnats/jeton",
+    "mnat/token",
+    "mnat/token"
+  ],
+  "Δ perplexity": [
+    "Δ perplexité",
+    "Δ độ bất định",
+    "Δ perplexiteit"
+  ],
+  "Global breaches": [
+    "Dépassements globaux",
+    "Vượt mức chung",
+    "Globale overschrijdingen"
+  ],
+  "Digit breaches": [
+    "Dépassements chiffres",
+    "Vượt mức chữ số",
+    "Cijferoverschrijdingen"
+  ],
+  "Retained": [
+    "Part conservée",
+    "Giữ lại",
+    "Behouden"
+  ],
+  "Read the measures and compare with KL projection": [
+    "Interpréter les mesures et comparer à la projection KL",
+    "Đọc chỉ số và so sánh với phép chiếu KL",
+    "Lees de maten en vergelijk met KL-projectie"
+  ],
+  "Loss and perplexity changes use all 3,840 scored targets and the original model as reference. A negative change is an improvement. Breaches count passages with at least one interval above the corresponding budget. The digit count excludes passages without digit tokens. Retained is the mean fraction of proposed probability increases kept by the two direction-preserving filters.": [
+    "Les variations de perte et de perplexité utilisent les 3 840 cibles et le modèle initial comme référence. Une variation négative est favorable. Les dépassements comptent les passages ayant au moins un intervalle hors budget. Le décompte des chiffres exclut les passages sans chiffre. La part conservée est la fraction moyenne des hausses de probabilité proposées que retiennent les deux filtres préservant la direction.",
+    "Mức thay đổi mất mát và độ bất định (perplexity) dùng cả 3.840 mục tiêu và lấy mô hình gốc làm chuẩn. Giá trị âm cho biết cải thiện. Số lần vượt tính theo số đoạn có ít nhất một khoảng vượt ngân sách tương ứng. Thống kê chữ số loại các đoạn không có token chứa chữ số. Tỷ lệ giữ lại là phần tăng xác suất đề xuất trung bình được hai bộ lọc bảo toàn hướng giữ lại.",
+    "Veranderingen in verlies en perplexiteit gebruiken alle 3.840 doelen en het oorspronkelijke model als referentie. Een negatieve verandering is een verbetering. Overschrijdingen tellen passages met minstens één interval boven het budget. De cijfertelling negeert passages zonder cijfertokens. Het behouden aandeel is de gemiddelde fractie van de voorgestelde kansstijgingen die de twee richtingsbehoudende filters bewaren."
+  ],
+  "How the filter limits a local loss": [
+    "Comment le filtre borne la perte locale",
+    "Cách bộ lọc giới hạn mất mát cục bộ",
+    "Hoe het filter lokaal verlies begrenst"
+  ],
+  "Suppose the original model gives the observed token probability 0.4. A modified predictor gives it 0.2. The extra log loss is ln(0.4 / 0.2) ≈ 0.693 nats. A gain of one nat on the preceding token would conceal that loss in the running total. An interval starting at the second token still exceeds a budget of 0.5.": [
+    "Si le modèle initial donne au jeton observé une probabilité de 0,4 et le prédicteur modifié 0,2, la perte supplémentaire vaut ln(0.4 / 0.2) ≈ 0,693 nat. Un gain d’un nat au jeton précédent la masquerait dans le cumul. Un intervalle commençant au second jeton dépasse toujours le budget de 0,5.",
+    "Giả sử mô hình gốc gán xác suất 0,4 cho token quan sát được và mô hình mới gán 0,2. Mất mát log tăng thêm là ln(0.4 / 0.2) ≈ 0,693 nat. Lợi một nat ở token trước sẽ che mất phần tăng này trong tổng tích lũy. Khoảng bắt đầu từ token thứ hai vẫn vượt ngân sách 0,5.",
+    "Stel dat het oorspronkelijke model het waargenomen token kans 0,4 geeft en de aangepaste voorspeller 0,2. Het extra logverlies is ln(0.4 / 0.2) ≈ 0,693 nat. Een winst van één nat bij het vorige token maskeert dit in het lopende totaal. Een interval vanaf het tweede token overschrijdt nog steeds een budget van 0,5."
+  ],
+  "Measure a span": [
+    "Mesurer un intervalle",
+    "Đo một đoạn",
+    "Een interval meten"
+  ],
+  "Both predictors see the same history. At step t the signed extra loss of the observed token y is x = ln(p(y) / q(y)), where p is the reference and q the prediction. For group g, m equals 1 if y belongs to g and 0 otherwise. Start its counter D at zero and update it after each observation.": [
+    "Les deux prédicteurs ont le même historique. À l’étape t, la perte supplémentaire signée du jeton y est x = ln(p(y) / q(y)), avec p la référence et q la prédiction. Pour le groupe g, m vaut 1 si y appartient à g et 0 sinon. Initialisez le compteur D à zéro et actualisez-le après chaque observation.",
+    "Hai bộ dự đoán thấy cùng lịch sử. Tại bước t, mất mát tăng thêm có dấu của token y là x = ln(p(y) / q(y)), với p là chuẩn và q là dự đoán. Với nhóm g, m bằng 1 nếu y thuộc g và 0 nếu không. Đặt bộ đếm D bằng 0 rồi cập nhật sau mỗi quan sát.",
+    "Beide voorspellers zien dezelfde geschiedenis. Bij stap t is het extra verlies met teken voor token y gelijk aan x = ln(p(y) / q(y)), met p als referentie en q als voorspelling. Voor groep g is m gelijk aan 1 als y tot g behoort en anders 0. Start teller D op nul en werk hem na elke waarneming bij."
+  ],
+  "Each positive suffix ending here either starts here or extends a previous suffix. Taking the maximum with zero discards a net gain that occurred before the span. Thus D is the largest excess over suffixes, including the empty one. Bounding it at every step bounds every interval. Outside a group the increment is zero, so its counter stays unchanged.": [
+    "Tout suffixe positif se terminant ici commence ici ou prolonge le précédent. Le maximum avec zéro écarte les gains nets antérieurs. D est donc le plus grand excès sur les suffixes, y compris le suffixe vide. Le borner à chaque étape borne tout intervalle. Hors du groupe, l’incrément est nul et le compteur reste fixe.",
+    "Mỗi hậu tố dương kết thúc tại đây hoặc bắt đầu ở đây hoặc nối dài hậu tố trước. Lấy cực đại với 0 loại phần lợi ròng trước đoạn. D là mức vượt lớn nhất trên các hậu tố, kể cả hậu tố rỗng. Chặn D từng bước sẽ chặn mọi khoảng. Ngoài nhóm, số gia bằng 0 nên bộ đếm giữ nguyên.",
+    "Elk positief achtervoegsel dat hier eindigt begint hier of verlengt een eerder achtervoegsel. Het maximum met nul wist eerdere nettowinst. D is dus het grootste extra verlies over alle achtervoegsels, inclusief het lege. Elke stap begrenzen begrenst elk interval. Buiten een groep is de toename nul en blijft de teller gelijk."
+  ],
+  "Choose probabilities before seeing the outcome": [
+    "Choisir les probabilités avant le résultat",
+    "Chọn xác suất trước khi biết kết quả",
+    "Kansen kiezen vóór de uitkomst"
+  ],
+  "For each candidate token i take the smallest remaining allowance b": [
+    "Pour chaque jeton candidat i, prenez le plus petit budget restant b",
+    "Với mỗi token ứng viên i, lấy ngân sách còn lại nhỏ nhất b",
+    "Neem voor elk kandidaat-token i het kleinste resterende budget b"
+  ],
+  "among its groups. Give it a probability floor ℓ": [
+    "de ses groupes. Fixez le plancher de probabilité ℓ",
+    "trong các nhóm của nó. Đặt sàn xác suất ℓ",
+    "van zijn groepen. Geef het een kansondergrens ℓ"
+  ],
+  "), with 0 < η ≤ 1. This limits the possible loss for that outcome to η b": [
+    "), avec 0 < η ≤ 1. La perte possible est ainsi limitée à η b",
+    "), với 0 < η ≤ 1. Khi đó mất mát có thể xảy ra bị giới hạn ở η b",
+    "), met 0 < η ≤ 1. Dit beperkt het mogelijke verlies tot η b"
+  ],
+  ". In the recorded comparisons, η = 0.5. Every token has the global allowance of 0.5 nats and tokens containing an ASCII digit also have 0.1 nats on the digit counter.": [
+    ". Dans les comparaisons enregistrées, η = 0,5. Le budget global est de 0,5 nat pour chaque jeton. Ceux contenant un chiffre ASCII ont aussi un budget de 0,1 nat pour les chiffres.",
+    ". Trong các so sánh đã ghi, η = 0,5. Mỗi token có ngân sách chung 0,5 nat. Token chứa chữ số ASCII còn có ngân sách chữ số 0,1 nat.",
+    ". In de vastgelegde vergelijkingen is η = 0,5. Elk token heeft een globaal budget van 0,5 nat. Tokens met een ASCII-cijfer hebben ook een cijferbudget van 0,1 nat."
+  ],
+  "Let r be the proposed prediction. Where r decreases a probability, the joint filter takes max(r": [
+    "Soit r la prédiction proposée. Quand r diminue une probabilité, le filtre conjoint prend max(r",
+    "Gọi r là dự đoán đề xuất. Khi r giảm một xác suất, bộ lọc kết hợp lấy max(r",
+    "Neem r als voorgestelde voorspelling. Waar r een kans verlaagt neemt het gezamenlijke filter max(r"
+  ],
+  "). The total probability released, C, is distributed across the proposed increases in proportion to their size. If their total is V > 0 the filter keeps a fraction C / V of each increase. With no change proposed, q = p. Ray scaling instead uses one multiplier on the entire change vector. The most restricted decrease can then limit all the other changes.": [
+    "). La masse de probabilité libérée C est répartie proportionnellement aux hausses proposées. Si leur somme V est positive, le filtre conserve C / V de chaque hausse. Sans modification, q = p. La mise à l’échelle radiale applique un multiplicateur unique au vecteur de variation. La baisse la plus contrainte peut alors limiter toutes les autres variations.",
+    "). Tổng khối lượng xác suất giải phóng C được phân bổ theo tỷ lệ các mức tăng đề xuất. Nếu tổng V > 0, bộ lọc giữ phần C / V của mỗi mức tăng. Nếu không đề xuất thay đổi, q = p. Co giãn theo tia dùng một hệ số cho cả vectơ thay đổi. Mức giảm bị hạn chế nhất có thể giới hạn mọi thay đổi khác.",
+    "). De vrijgekomen kansmassa C wordt naar verhouding over de voorgestelde stijgingen verdeeld. Bij som V > 0 behoudt het filter C / V van elke stijging. Zonder voorgestelde verandering geldt q = p. Radiale schaling gebruikt één factor voor de hele veranderingsvector. De strengst begrensde daling kan dan alle andere veranderingen beperken."
+  ],
+  "What the comparison measures": [
+    "Ce que mesure la comparaison",
+    "Phép so sánh đo gì",
+    "Wat de vergelijking meet"
+  ],
+  "The proposal replays hidden states inside a frozen language model. The sequence mixture starts with reference weight exp(−0.5) and updates that weight after each token. Its prefix guarantee allows earlier gains to offset a later loss. Temperature scaling changes the spread of the reference distribution. Each method is scored on the same observed tokens within a model.": [
+    "La proposition rejoue des états cachés dans un modèle de langue figé. Le mélange séquentiel démarre avec un poids de référence exp(−0.5) actualisé après chaque jeton. Sa garantie sur les préfixes permet aux gains antérieurs de compenser une perte ultérieure. Le réglage de température modifie la dispersion de la distribution de référence. Les méthodes sont évaluées sur les mêmes jetons observés par modèle.",
+    "Đề xuất phát lại các trạng thái ẩn trong mô hình ngôn ngữ đóng băng. Hỗn hợp chuỗi bắt đầu với trọng số chuẩn exp(−0.5) và cập nhật sau mỗi token. Bảo đảm trên tiền tố cho phép lợi trước bù mất mát sau. Điều chỉnh nhiệt độ thay đổi độ phân tán của phân phối chuẩn. Mỗi phương pháp được đánh giá trên cùng token quan sát trong một mô hình.",
+    "Het voorstel speelt verborgen toestanden opnieuw af in een vastgezet taalmodel. De reeksmenging begint met referentiegewicht exp(−0.5) en werkt dat na elk token bij. De prefixgarantie laat eerdere winst later verlies compenseren. Temperatuurschaling verandert de spreiding van de referentieverdeling. Per model worden alle methoden op dezelfde waargenomen tokens beoordeeld."
+  ],
+  "Each model–corpus pair has 120 passages, with 32 scored targets after warm-up. These experiments score next-token prediction on raw WikiText-2, question text from GSM8K and narrative prefixes from LAMBADA. They do not measure numerical accuracy, factuality or success in solving the questions. The bound assumes the actual prediction preserves the floors. Later truncation can invalidate it.": [
+    "Chaque couple modèle–corpus compte 120 passages et 32 cibles par passage après amorçage. On évalue la prédiction du jeton suivant sur WikiText-2 brut, les questions GSM8K et les préfixes narratifs LAMBADA. Ces tests ne mesurent ni exactitude numérique, ni véracité, ni résolution des questions. La borne suppose que la prédiction respecte les planchers. Une troncature ultérieure peut l’invalider.",
+    "Mỗi cặp mô hình và tập văn bản có 120 đoạn, mỗi đoạn gồm 32 mục tiêu sau khởi động. Thí nghiệm đánh giá dự đoán token kế tiếp trên WikiText-2 thô, câu hỏi GSM8K và tiền tố truyện LAMBADA. Không đo độ chính xác số, tính xác thực hay khả năng giải câu hỏi. Cận giả định dự đoán thực giữ đúng các mức sàn. Cắt bớt sau đó có thể làm cận mất hiệu lực.",
+    "Elk model-corpuspaar bevat 120 passages met elk 32 doelen na de opstart. De test beoordeelt het volgende token op ruwe WikiText-2, GSM8K-vragen en LAMBADA-verhaalprefixen. Hij meet geen numerieke juistheid, feitelijkheid of oplossingssucces. De grens vereist dat de werkelijke voorspelling de ondergrenzen respecteert. Latere afkapping kan de grens ongeldig maken."
+  ],
+  "Reproduce the measurements ↗": [
+    "Reproduire les mesures ↗",
+    "Tái lập phép đo ↗",
+    "Metingen reproduceren ↗"
+  ],
+  "Numerical records ↗": [
+    "Résultats numériques ↗",
+    "Dữ liệu số ↗",
+    "Numerieke gegevens ↗"
+  ],
+  "Bayes mixture": [
+    "Mélange bayésien",
+    "Hỗn hợp Bayes",
+    "Bayesiaanse menging"
+  ],
+  "Ray scaling": [
+    "Échelle radiale",
+    "Co giãn theo tia",
+    "Radiale schaling"
+  ],
+  "Replay": [
+    "Relecture",
+    "Phát lại",
+    "Herhaling"
+  ],
+  "Temperature": [
+    "Température",
+    "Nhiệt độ",
+    "Temperatuur"
+  ],
+  "Filter": [
+    "Filtre",
+    "Bộ lọc",
+    "Filter"
+  ],
+  "Ray": [
+    "Radial",
+    "Tia",
+    "Radiaal"
+  ],
+  "Temp.": [
+    "Temp.",
+    "Nhiệt",
+    "Temp."
+  ],
+  "Limit {0} nats": [
+    "Limite {0} nat",
+    "Giới hạn {0} nat",
+    "Grens {0} nat"
+  ],
+  "Digit budget breaches": [
+    "Dépassements du budget chiffres",
+    "Vượt ngân sách chữ số",
+    "Cijferbudget overschreden"
+  ],
+  "Global budget breaches": [
+    "Dépassements du budget global",
+    "Vượt ngân sách chung",
+    "Globaal budget overschreden"
+  ],
+  "/ {0} passages": [
+    "/ {0} passages",
+    "/ {0} đoạn",
+    "/ {0} passages"
+  ],
+  "Replay {0} · Bayes {1}": [
+    "Relecture {0} · Bayes {1}",
+    "Phát lại {0} · Bayes {1}",
+    "Herhaling {0} · Bayes {1}"
+  ],
+  "Perplexity change · all tokens": [
+    "Variation de perplexité · tous les jetons",
+    "Đổi độ bất định · mọi token",
+    "Perplexiteitsverandering · alle tokens"
+  ],
+  "Reference {0} → Filter {1}": [
+    "Référence {0} → Filtre {1}",
+    "Tham chiếu {0} → Bộ lọc {1}",
+    "Referentie {0} → Filter {1}"
+  ],
+  "Proposed increases retained": [
+    "Hausses proposées conservées",
+    "Mức tăng đề xuất giữ lại",
+    "Behouden voorgestelde stijgingen"
+  ],
+  "Ray scaling {0}% · all tokens": [
+    "Échelle radiale {0} % · tous les jetons",
+    "Co giãn theo tia {0}% · mọi token",
+    "Radiale schaling {0}% · alle tokens"
+  ],
+  "{0} · {1} · 3,840 scored tokens including {2} with digits. Negative changes indicate lower loss.": [
+    "{0} · {1} · 3 840 jetons évalués dont {2} avec chiffres. Une variation négative indique une perte moindre.",
+    "{0} · {1} · 3.840 token đã đánh giá, trong đó {2} chứa chữ số. Thay đổi âm cho biết mất mát giảm.",
+    "{0} · {1} · 3.840 beoordeelde tokens waarvan {2} met cijfers. Negatieve veranderingen duiden op minder verlies."
+  ],
+  "Joint filter vs. reference, 95% paired bootstrap interval in mnats/token: {0} to {1}. With Bonferroni adjustment across the nine comparisons: {2} to {3}.": [
+    "Filtre conjoint et référence, intervalle bootstrap apparié à 95 % en mnats/jeton de {0} à {1}. Après correction de Bonferroni sur les neuf comparaisons, de {2} à {3}.",
+    "Bộ lọc kết hợp so với chuẩn, khoảng bootstrap ghép cặp 95% tính theo mnat/token từ {0} đến {1}. Sau hiệu chỉnh Bonferroni cho chín so sánh, từ {2} đến {3}.",
+    "Gezamenlijk filter tegenover referentie, gepaard 95%-bootstrapinterval in mnat/token van {0} tot {1}. Na Bonferroni-correctie over negen vergelijkingen van {2} tot {3}."
+  ],
+  "In the separate WikiText-2 comparison for {0}, KL projection changed loss by {1} mnats/token, versus {2} for the joint filter. Both met both budgets. KL projection reversed at least one proposed change in {3}% of steps ({4}% above the 0.0001 threshold). The joint filter had no reversals. These figures come from paired reruns. The first Qwen batch differs slightly from the original run.": [
+    "Sur WikiText-2 avec {0}, la projection KL a modifié la perte de {1} mnats/jeton contre {2} pour le filtre conjoint. Les deux respectent les deux budgets. La projection KL a inversé au moins une variation proposée dans {3} % des étapes ({4} % au-dessus du seuil de 0,0001). Aucune inversion avec le filtre conjoint. Ces chiffres proviennent de répétitions appariées. Le premier lot Qwen diffère légèrement du calcul initial.",
+    "Trong so sánh riêng trên WikiText-2 với {0}, phép chiếu KL làm đổi mất mát {1} mnat/token, so với {2} của bộ lọc kết hợp. Cả hai đều đạt hai ngân sách. Phép chiếu KL đảo chiều ít nhất một thay đổi đề xuất ở {3}% số bước ({4}% vượt ngưỡng 0,0001). Bộ lọc kết hợp không đảo chiều. Số liệu từ các lần chạy lại ghép cặp. Lô Qwen đầu hơi khác lần chạy gốc.",
+    "Bij de aparte WikiText-2-toets voor {0} veranderde KL-projectie het verlies met {1} mnat/token en het gezamenlijke filter met {2}. Beide bleven binnen beide budgetten. KL-projectie keerde bij {3}% van de stappen minstens één voorgestelde wijziging om ({4}% boven 0,0001). Het gezamenlijke filter had geen omkeringen. De gegevens komen uit gepaarde herhalingen. De eerste Qwen-partij wijkt iets af van de oorspronkelijke run."
+  ],
+  "· Selected for the largest global Bayes excess among 120 passages. {0} Short ticks mark digit tokens. Hover, tap or use ← → to inspect a step.": [
+    "· Plus grand excès bayésien global parmi 120 passages. {0} Les traits courts repèrent les jetons avec chiffres. Survolez, touchez ou utilisez ← → pour examiner une étape.",
+    "· Được chọn vì mức vượt Bayes chung lớn nhất trong 120 đoạn. {0} Vạch ngắn đánh dấu token chứa chữ số. Di chuột, chạm hoặc dùng ← → để xem một bước.",
+    "· Gekozen om het grootste globale Bayes-overschot uit 120 passages. {0} Korte streepjes markeren cijfertokens. Beweeg de muis, tik of gebruik ← → om een stap te bekijken."
+  ],
+  "Only tokens with an ASCII digit add to the digit counter. Other tokens leave it unchanged.": [
+    "Seuls les jetons avec chiffre ASCII modifient le compteur des chiffres.",
+    "Chỉ token có chữ số ASCII tác động đến bộ đếm chữ số. Các token khác giữ nguyên bộ đếm.",
+    "Alleen tokens met een ASCII-cijfer veranderen de cijferteller."
+  ],
+  "This passage contains no digit tokens. Its digit counter stays at zero.": [
+    "Aucun jeton avec chiffre. Le compteur reste à zéro.",
+    "Đoạn này không có token chứa chữ số. Bộ đếm chữ số giữ ở 0.",
+    "Deze passage bevat geen cijfertokens. De cijferteller blijft nul."
+  ],
+  "The largest Bayes excess spans steps {0}.": [
+    "L’excès bayésien maximal couvre les étapes {0}.",
+    "Mức vượt Bayes lớn nhất nằm ở các bước {0}.",
+    "Het grootste Bayes-overschot beslaat stappen {0}."
+  ],
+  "Excess loss · nats": [
+    "Excès de perte · nats",
+    "Mất mát vượt mức · nat",
+    "Extra verlies · nat"
+  ],
+  "Scored token": [
+    "Jeton évalué",
+    "Token đánh giá",
+    "Beoordeeld token"
+  ],
+  "{0} Global debt {1}, digit debt {2} nats. Retained fraction {3}.": [
+    "{0} Dette globale {1}, dette chiffres {2} nats. Part conservée {3}.",
+    "{0} Nợ chung {1}, nợ chữ số {2} nat. Tỷ lệ giữ lại {3}.",
+    "{0} Globale schuld {1}, cijferschuld {2} nat. Behouden fractie {3}."
+  ],
+  "{0}, {1}": [
+    "{0}, {1}",
+    "{0}, {1}",
+    "{0}, {1}"
+  ],
+  "Step {0} · digit": [
+    "Étape {0} · chiffre",
+    "Bước {0} · chữ số",
+    "Stap {0} · cijfer"
+  ],
+  "Step {0}": [
+    "Étape {0}",
+    "Bước {0}",
+    "Stap {0}"
+  ],
+  "Filter {0}": [
+    "Filtre {0}",
+    "Bộ lọc {0}",
+    "Filter {0}"
+  ],
+  "Ray {0}": [
+    "Radial {0}",
+    "Tia {0}",
+    "Radiaal {0}"
+  ],
+  "Replay {0}": [
+    "Relecture {0}",
+    "Phát lại {0}",
+    "Herhaling {0}"
+  ],
+  "Temp. {0}": [
+    "Temp. {0}",
+    "Nhiệt {0}",
+    "Temp. {0}"
+  ],
+  "Global budget": [
+    "Budget global",
+    "Ngân sách chung",
+    "Globaal budget"
+  ],
+  "Digit budget": [
+    "Budget chiffres",
+    "Ngân sách chữ số",
+    "Cijferbudget"
+  ],
+  "Reserve fraction": [
+    "Part en réserve",
+    "Tỷ lệ dự phòng",
+    "Reservefractie"
+  ],
+  "Illustrative probabilities": [
+    "Probabilités illustratives",
+    "Xác suất minh họa",
+    "Voorbeeldkansen"
+  ],
+  "Token by token": [
+    "Jeton par jeton",
+    "Từng token",
+    "Token voor token"
+  ],
+  "Choose the next observed token. Try 7 twice, then 2. The reference and proposal stay fixed so you can see the filter respond to each choice.": [
+    "Choisissez le prochain jeton observé. Essayez deux fois 7, puis 2. La référence et la proposition restent fixes pour isoler la réaction du filtre à chaque choix.",
+    "Chọn token quan sát kế tiếp. Thử 7 hai lần rồi chọn 2. Chuẩn và đề xuất được giữ cố định để bạn thấy bộ lọc phản ứng với từng lựa chọn.",
+    "Kies het volgende waargenomen token. Probeer tweemaal 7 en dan 2. Referentie en voorstel blijven gelijk zodat u de reactie van het filter op elke keuze ziet."
+  ],
+  "The reserve is the share of the remaining budget held back at each step. Moving a slider starts a new sequence.": [
+    "La réserve est la part du budget restant mise de côté à chaque étape. Déplacer un curseur lance une nouvelle séquence.",
+    "Dự phòng là phần ngân sách còn lại được giữ lại ở mỗi bước. Di chuyển thanh trượt bắt đầu chuỗi mới.",
+    "De reserve is het deel van het resterende budget dat per stap wordt achtergehouden. Een schuifregelaar verplaatsen start een nieuwe reeks."
+  ],
+  "Next prediction": [
+    "Prédiction suivante",
+    "Dự đoán kế tiếp",
+    "Volgende voorspelling"
+  ],
+  "Probabilities before observing the next token": [
+    "Probabilités avant l’observation du jeton suivant",
+    "Xác suất trước khi quan sát token kế tiếp",
+    "Kansen vóór het volgende waargenomen token"
+  ],
+  "Token": [
+    "Jeton",
+    "Token",
+    "Token"
+  ],
+  "Reference": [
+    "Référence",
+    "Tham chiếu",
+    "Referentie"
+  ],
+  "Ref.": [
+    "Réf.",
+    "Chuẩn",
+    "Ref."
+  ],
+  "Proposal": [
+    "Proposition",
+    "Đề xuất",
+    "Voorstel"
+  ],
+  "Prop.": [
+    "Prop.",
+    "Đề xuất",
+    "Voorst."
+  ],
+  "Filtered": [
+    "Filtré",
+    "Đã lọc",
+    "Gefilterd"
+  ],
+  "Observe": [
+    "Observer",
+    "Quan sát",
+    "Waarnemen"
+  ],
+  "Observe token {0}": [
+    "Observer le jeton {0}",
+    "Quan sát token {0}",
+    "Neem token {0} waar"
+  ],
+  "Pick": [
+    "Choisir",
+    "Chọn",
+    "Kies"
+  ],
+  "Bars span 0–40%.": [
+    "Barres de 0 à 40 %.",
+    "Thanh biểu thị 0–40%.",
+    "Balken lopen van 0 tot 40%."
+  ],
+  "Δ loss is the excess log loss in nats if this token occurs.": [
+    "Δ perte est l’excès de perte logarithmique en nats si ce jeton apparaît.",
+    "Δ mất mát là mức vượt mất mát log theo nat nếu token này xuất hiện.",
+    "Δ verlies is het extra logverlies in nat als dit token verschijnt."
+  ],
+  "Only 7 and 2 count toward the digit budget.": [
+    "Seuls 7 et 2 comptent dans le budget chiffres.",
+    "Chỉ 7 và 2 được tính vào ngân sách chữ số.",
+    "Alleen 7 en 2 tellen mee voor het cijferbudget."
+  ],
+  "Budget remaining": [
+    "Budget restant",
+    "Ngân sách còn lại",
+    "Resterend budget"
+  ],
+  "Global": [
+    "Global",
+    "Chung",
+    "Globaal"
+  ],
+  "Digit": [
+    "Chiffre",
+    "Chữ số",
+    "Cijfer"
+  ],
+  "Retained fraction": [
+    "Part conservée",
+    "Tỷ lệ giữ lại",
+    "Behouden fractie"
+  ],
+  "The filter keeps this share of each proposed probability increase for the next prediction.": [
+    "Le filtre conserve cette part de chaque hausse proposée pour la prochaine prédiction.",
+    "Bộ lọc giữ tỷ lệ này của mỗi mức tăng xác suất đề xuất cho dự đoán tiếp theo.",
+    "Voor de volgende voorspelling behoudt het filter dit deel van elke voorgestelde kansstijging."
+  ],
+  "History": [
+    "Historique",
+    "Lịch sử",
+    "Geschiedenis"
+  ],
+  "Back one observation": [
+    "Annuler une observation",
+    "Lùi một quan sát",
+    "Eén waarneming terug"
+  ],
+  "Back": [
+    "Retour",
+    "Lùi",
+    "Terug"
+  ],
+  "Reset sequence": [
+    "Réinitialiser la séquence",
+    "Đặt lại chuỗi",
+    "Reeks herstellen"
+  ],
+  "Reset": [
+    "Réinitialiser",
+    "Đặt lại",
+    "Herstellen"
+  ],
+  "No observations yet. Pick a token to record the loss and both debts.": [
+    "Aucune observation. Choisissez un jeton pour enregistrer la perte et les deux dettes.",
+    "Chưa có quan sát. Chọn token để ghi mất mát và cả hai khoản nợ.",
+    "Nog geen waarnemingen. Kies een token om verlies en beide schulden vast te leggen."
+  ],
+  "Observed tokens and debts in nats, newest first": [
+    "Jetons observés et dettes en nats, du plus récent au plus ancien",
+    "Token quan sát và nợ theo nat, mới nhất trước",
+    "Waargenomen tokens en schulden in nat, nieuwste eerst"
+  ],
+  "Step": [
+    "Étape",
+    "Bước",
+    "Stap"
+  ],
+  "Global debt": [
+    "Dette globale",
+    "Nợ chung",
+    "Globale schuld"
+  ],
+  "Digit debt": [
+    "Dette chiffres",
+    "Nợ chữ số",
+    "Cijferschuld"
+  ],
+  "How the filter works": [
+    "Fonctionnement du filtre",
+    "Cách bộ lọc hoạt động",
+    "Werking van het filter"
+  ],
+  "First, the filter calculates a minimum probability for each token. It multiplies the reference probability by exp(−η × remaining budget), where η is one minus the reserve fraction. Digit tokens use the smaller of the two remaining budgets. Proposed decreases stop at the floor. The filter distributes the freed mass in proportion to the proposed increases.": [
+    "Le filtre calcule un minimum par jeton en multipliant la probabilité de référence par exp(−η × budget restant), où η vaut un moins la part en réserve. Les jetons avec chiffre utilisent le plus petit des deux budgets restants. Les baisses s’arrêtent au plancher. La masse libérée est répartie proportionnellement aux hausses proposées.",
+    "Bộ lọc tính xác suất tối thiểu của mỗi token bằng cách nhân xác suất chuẩn với exp(−η × ngân sách còn lại), trong đó η bằng một trừ tỷ lệ dự phòng. Token chứa chữ số dùng ngân sách còn lại nhỏ hơn. Mức giảm đề xuất dừng tại sàn. Bộ lọc phân bổ khối lượng giải phóng theo tỷ lệ mức tăng đề xuất.",
+    "Het filter berekent een minimumkans per token door de referentiekans met exp(−η × resterend budget) te vermenigvuldigen. Hierbij is η één min de reservefractie. Cijfertokens gebruiken het kleinste resterende budget. Dalingen stoppen op de ondergrens. Vrijgekomen kansmassa wordt naar verhouding over voorgestelde stijgingen verdeeld."
+  ],
+  "After a choice, excess log loss equals ln(reference probability / filtered probability) for that token. Positive values add debt and negative values pay it down. Each debt stops at zero. Global debt updates on every choice, while digit debt updates only on 7 or 2. This rule limits cumulative excess loss on every contiguous interval within the sequence.": [
+    "Après chaque choix, la perte supplémentaire vaut ln(probabilité de référence / probabilité filtrée) pour le jeton. Les valeurs positives augmentent la dette, les négatives la réduisent jusqu’à zéro. La dette globale change à chaque choix, celle des chiffres seulement pour 7 ou 2. Cette règle borne la perte supplémentaire cumulée sur tout intervalle contigu de la séquence.",
+    "Sau khi chọn, mất mát log vượt mức của token bằng ln(xác suất chuẩn / xác suất đã lọc). Giá trị dương tăng nợ, giá trị âm giảm nợ đến tối thiểu 0. Nợ chung cập nhật mỗi lần chọn, nợ chữ số chỉ cập nhật khi chọn 7 hoặc 2. Quy tắc này chặn tổng mất mát vượt mức trên mọi khoảng liên tiếp trong chuỗi.",
+    "Na een keuze is het extra logverlies voor dat token ln(referentiekans / gefilterde kans). Positieve waarden verhogen de schuld en negatieve verlagen haar tot minimaal nul. De globale schuld verandert bij elke keuze, de cijferschuld alleen bij 7 of 2. Dit begrenst het cumulatieve extra verlies op elk aaneengesloten interval in de reeks."
+  ],
+  "Debt {0} of {1} nats": [
+    "Dette de {0} sur {1} nats",
+    "Nợ {0} trên {1} nat",
+    "Schuld {0} van {1} nat"
+  ],
+  "Observed {0}. Excess loss {1} nats.": [
+    "Observation {0}. Excès de perte {1} nats.",
+    "Quan sát {0}. Mất mát vượt mức {1} nat.",
+    "Waargenomen {0}. Extra verlies {1} nat."
+  ],
+  "Removed the last token. {0} observations.": [
+    "Dernier jeton retiré. {0} observations.",
+    "Đã bỏ token cuối. {0} quan sát.",
+    "Laatste token verwijderd. {0} waarnemingen."
+  ],
+  "Sequence reset.": [
+    "Séquence réinitialisée.",
+    "Đã đặt lại chuỗi.",
+    "Reeks hersteld."
+  ],
+  "{0} nats": [
+    "{0} nats",
+    "{0} nat",
+    "{0} nat"
+  ]
+};
+  const languages = ['en','fr','vi','nl'];
+  const storageKey = 'kpt-lab-language';
+  const requested = new URLSearchParams(location.search).get('lang');
+  let saved;
+  try { saved = localStorage.getItem(storageKey); } catch {}
+  let language = [requested, saved, 'en'].find(key => languages.includes(key));
+  const style = document.createElement('style');
+  style.textContent = `
+  #lab-languages {display:flex;align-items:center;justify-content:flex-end;gap:8px;
+    color:#14354a;background:#edf5f5;padding:6px clamp(12px,4vw,70px);border-bottom:1px solid #d5e6e6;
+    font:600 14px/1.45 system-ui,sans-serif;letter-spacing:normal;text-transform:none}
+  #lab-languages select {box-sizing:border-box;appearance:auto;width:auto;height:auto;min-width:0;
+    max-width:57vw;min-height:34px;font:inherit;color:#12344a;background:white;
+    margin:0;padding:4px 10px;border:1px solid #88abab;border-radius:6px;cursor:pointer}
+  #lab-languages select:focus-visible {outline:3px solid #008579;outline-offset:1px}
+  html:where(:not(:lang(en))) :is(h1,h2,h3,p,label,button,summary,th,td,a,span) {overflow-wrap:anywhere}
+  html:where(:not(:lang(en))) select {max-width:100%}
+  `;
+  document.head.append(style);
+  const bar = document.createElement('div');
+  bar.id = 'lab-languages';
+  bar.innerHTML = '<label for="lab-lang"></label><select id="lab-lang"><option lang="en" value="en">English</option><option lang="fr" value="fr">Français</option><option lang="vi" value="vi">Tiếng Việt</option><option lang="nl" value="nl">Nederlands</option></select>';
+  const picker = bar.lastElementChild;
+  document.body.prepend(bar);
+
+  // Numbered slots hold changing measurements and nested labels in live output.
+  const patterns = Object.keys(entries).filter(k=>k.includes('{0}')).map(k=>{
+    const re = k.split(/\{\d+\}/).map(s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('(.+?)');
+    return [new RegExp('^'+re+'$'), entries[k]];
+  });
+  function translate(s) {
+    if (language === 'en' || !/[a-zA-Z]/.test(s)) return s;
+    const i = languages.indexOf(language)-1;
+    if (Object.hasOwn(entries,s)) return entries[s][i];
+    for (const [pattern, values] of patterns) {
+      const match = pattern.exec(s);
+      if (match) return values[i].replace(/\{(\d+)\}/g, (_,n)=>translate(match[1+Number(n)]));
+    }
+    return s;
+  }
+  const sources = new WeakMap();
+  function update(node,attr) {
+    const value = attr ? node.getAttribute(attr) : node.data;
+    if (!value || !/[a-zA-Z]/.test(value)) return;
+    if (!sources.has(node)) sources.set(node,{});
+    const memory = sources.get(node);
+    const original = memory[attr]?.last === value ? memory[attr].source : value;
+    const s = original.trim().replace(/\s+/g,' ');
+    const t = translate(s);
+    const last = t===s ? original : original.replace(/\S[\s\S]*\S|\S/,()=>t);
+    memory[attr] = {last,source:original};
+    if (value !== last) {
+      if (attr) node.setAttribute(attr,last);
+      else {
+        const owner = node.parentElement;
+        if (owner?.tagName==='OPTION') {
+          if (!owner.hasAttribute('value')) owner.value=owner.value;
+          owner.dataset.english = original;
+        }
+        node.data=last;
+      }
+    }
+  }
+  const attrs = ['title','alt','placeholder','aria-label','aria-valuetext','content'];
+  function localize(node) {
+    if (node===bar || /^(SCRIPT|STYLE|NOSCRIPT|CODE|PRE)$/.test(node.tagName)) return;
+    if (node.nodeType===3) update(node,'');
+    if (node.nodeType!==1) return;
+    for (const attr of attrs) if (node.hasAttribute(attr)) update(node,attr);
+    for (const child of node.childNodes) localize(child);
+  }
+  const observer = new MutationObserver(records=>{
+    observer.disconnect();
+    for (const change of records) {
+      if (change.type==='childList') for (const child of change.addedNodes) localize(child);
+      else localize(change.target);
+    }
+    observe();
+  });
+  function observe() {
+    observer.observe(document.documentElement,{subtree:true,childList:true,characterData:true,attributeFilter:attrs});
+  }
+  function apply() {
+    observer.disconnect();
+    document.documentElement.lang = picker.value = language;
+    bar.firstChild.textContent = ['Language','Langue','Ngôn ngữ','Taal'][languages.indexOf(language)];
+    localize(document.documentElement);
+    observe();
+    window.dispatchEvent(new Event('resize'));
+  }
+  picker.addEventListener('change',()=>{
+    language = picker.value;
+    try { localStorage.setItem(storageKey,language); } catch {}
+    try {
+      const url = new URL(location.href);
+      url.searchParams.set('lang',language);
+      history.replaceState(history.state,'',url);
+    } catch {}
+    apply();
+  });
+  apply();
+})();
+</script>
 </body></html>

@@ -32,7 +32,7 @@
       const m=c.methods[k];
       return '<tr class="'+(k==='joint'?'active':'')+'"><th scope="row">'+swatch(k)+labels[k]+'</th><td>'+signed(m.delta)+'</td><td>'+signed(m.pplPct)+'%</td><td>'+m.bad+' / '+c.n+'</td><td>'+m.dbad+' / '+c.digitPassages+'</td><td>'+(m.share==null?'—':m.share.toFixed(1)+'%')+'</td></tr>';
     }).join('');
-    $('scopeNote').textContent=$('model').selectedOptions[0].text+' · '+$('corpus').selectedOptions[0].text+' · 3,840 scored tokens including '+fmt(c.digitTokens)+' with digits. Negative changes indicate lower loss.';
+    $('scopeNote').textContent=$('model').selectedOptions[0].text+' · '+($('corpus').selectedOptions[0].dataset.english || $('corpus').selectedOptions[0].text)+' · 3,840 scored tokens including '+fmt(c.digitTokens)+' with digits. Negative changes indicate lower loss.';
     $('inference').textContent='Joint filter vs. reference, 95% paired bootstrap interval in mnats/token: '+range(c.ci)+'. With Bonferroni adjustment across the nine comparisons: '+range(c.ci9)+'.';
     const z=kl.find(o=>o.model===c.model);
     $('kl').textContent='In the separate WikiText-2 comparison for '+$('model').selectedOptions[0].text+', KL projection changed loss by '+signed(z.delta)+' mnats/token, versus '+signed(z.jointDelta)+' for the joint filter. Both met both budgets. KL projection reversed at least one proposed change in '+z.flipPct.toFixed(1)+'% of steps ('+z.flipPct1e4.toFixed(1)+'% above the 0.0001 threshold). The joint filter had no reversals. These figures come from paired reruns. The first Qwen batch differs slightly from the original run.';
